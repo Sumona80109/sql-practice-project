@@ -20,15 +20,17 @@ This project is part of my SQL and backend development learning journey. It uses
 | `seed.sql` | Generates and inserts sample data into the tables. |
 | `exercises.sql` | Contains basic SQL practice queries. |
 | `exercises_2.sql` | Contains SQL exercises on Joins and Aggregations. |
+| `exercises_3.sql` | Contains Schema Design, DDL, Constraints, CRUD, Indexes, and Transactions exercises. |
 
 ## Database Tables
 
-The database contains four tables:
+The project uses five tables:
 
 - `users`
 - `products`
 - `orders`
 - `documents`
+- `reviews` (created in exercises_3.sql)
 
 ## SQL Concepts Practised
 
@@ -56,6 +58,18 @@ The database contains four tables:
 - IS NULL
 - DATE()
 
+### Schema Design, DDL and CRUD
+- CREATE TABLE
+- ALTER TABLE
+- INSERT
+- UPDATE
+- DELETE
+- CHECK Constraints
+- Composite Primary Keys
+- Foreign Key Constraints
+- Indexes
+- Transactions (BEGIN, COMMIT, ROLLBACK)
+
 ## How to Run
 
 1. Start the PostgreSQL Docker container.
@@ -63,6 +77,7 @@ The database contains four tables:
 3. Insert sample data by running `seed.sql`.
 4. Run the basic SQL practice queries from `exercises.sql`.
 5. Run the Joins and Aggregations exercises from `exercises_2.sql`.
+6. Run the Schema Design, DDL and CRUD exercises from `exercises_3.sql` when setting up a fresh practice database. Review the statements before execution because some modify existing data.
 
 ## Learning Objectives
 
@@ -71,3 +86,5 @@ The database contains four tables:
 - Learn to combine data from multiple tables.
 - Perform calculations and aggregations.
 - Write SQL queries for basic data analysis and reporting.
+- Learn database schema design and modification.
+- Understand constraints, indexes, and transactions.
