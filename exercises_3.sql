@@ -7,7 +7,7 @@
 
 -- 1. Design a reviews table
 
-CREATE TABLE reviews (
+CREATE TABLE IF NOT EXISTS reviews (
     user_id INTEGER REFERENCES users(id),
     product_id INTEGER REFERENCES products(id),
     rating INTEGER CHECK (rating BETWEEN 1 AND 5),
@@ -15,6 +15,10 @@ CREATE TABLE reviews (
     created_at TIMESTAMP DEFAULT NOW(),
     PRIMARY KEY (user_id, product_id)
 );
+
+-- Make rating mandatory
+ALTER TABLE reviews
+ALTER COLUMN rating SET NOT NULL;
 
 
 -- 2. Add a phone_number column to users
@@ -52,21 +56,27 @@ WHERE status = 'pending'
 AND created_at < NOW() - INTERVAL '30 days';
 
 
--- 7. Test foreign key protection
--- First, find products that have orders.
 
+-- 7. Test foreign key protection
+
+-- Find products that are referenced by orders
 SELECT p.id, p.name, o.id AS order_id
 FROM products p
 JOIN orders o
 ON p.id = o.product_id;
 
--- Try deleting a referenced product.
--- Expected: Foreign key constraint error.
--- Keep this statement commented out to avoid
--- stopping the rest of the script.
-
+-- Try deleting a referenced product
 -- DELETE FROM products WHERE id = 1;
 
+-- Actual result:
+-- SQL Error [23503]: update or delete on table "products"
+-- violates foreign key constraint "orders_product_id_fkey"
+-- on table "orders".
+-- Detail: Key (id)=(1) is still referenced from table "orders".
+
+-- Explanation:
+-- PostgreSQL prevents deleting a product while an order
+-- still references it, maintaining referential integrity.
 
 -- 8. Create a composite index
 
@@ -78,17 +88,16 @@ ON orders (status, created_at);
 
 BEGIN;
 
+
 INSERT INTO orders (user_id, product_id, quantity, status)
 VALUES (1, 1, 2, 'pending');
+
 
 UPDATE products
 SET stock = stock - 2
 WHERE id = 1
-AND stock >= 2
 RETURNING id, name, stock;
 
--- If the UPDATE returns no rows, execute ROLLBACK
--- instead of COMMIT.
--- If both operations succeed, execute COMMIT.
 
 COMMIT;
+
